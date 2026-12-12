@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/aadtoday/opentruth-protocol/blob/main/schemas/v0.1/output.schema.json",
+  "title": "OpenTruth audit output v0.1",
+  "type": "object",
+  "required": ["schema_version", "hash_algorithm", "changed", "duplicates", "fingerprints", "source_hashes"],
+  "properties": {
+    "schema_version": {"const": "0.1"},
+    "hash_algorithm": {"const": "sha256-utf8"},
+    "changed": {"type": "array", "items": {"type": "string"}},
+    "duplicates": {
+      "type": "array",
+      "items": {"type": "array", "minItems": 2, "items": {"type": "string"}}
+    },
+    "fingerprints": {
+      "type": "object",
+      "patternProperties": {"^[0-9a-f]{64}$": {"type": "array", "minItems": 1, "items": {"type": "string"}}},
+      "additionalProperties": false
+    },
+    "source_hashes": {
+      "type": "object",
+      "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+    }
+  },
+  "additionalProperties": false
+}
