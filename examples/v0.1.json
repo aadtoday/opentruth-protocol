@@ -1,0 +1,7 @@
+{
+  "schema_version": "0.1",
+  "sources": [
+    {"id": "example-media:1", "content": "Hypothetical statement for a format demonstration."},
+    {"id": "example-media:2", "content": "Hypothetical statement for a format demonstration."}
+  ]
+}
